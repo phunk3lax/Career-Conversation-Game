@@ -1,4 +1,4 @@
-/* Career Conversation Challenge: facilitator and player single-page interface. */
+/* People Leader Mental Health Challenge: facilitator and player single-page interface. */
 'use strict';
 const root = document.querySelector('#root');
 const toastEl = document.querySelector('#toast');
@@ -27,9 +27,9 @@ function notify(msg) {
 }
 function topbar(){
   const right = mode === 'host' ? `<span class="pill green">● Facilitator</span>` : mode === 'player' ? `<span class="pill green">● Live participant</span>` : `<span><span class="statusdot"></span>Team learning experience</span>`;
-  return `<header class="sitehead"><div class="headinner"><a class="brand" href="/" aria-label="Career Conversation Challenge home"><span class="logo">✦</span><span>Career Conversation <span class="onlydesktop">Challenge</span></span></a><div class="headright">${right}</div></div></header>`;
+  return `<header class="sitehead"><div class="headinner"><a class="brand" href="/" aria-label="People Leader Mental Health Challenge home"><span class="logo">✦</span><span>Career Conversation <span class="onlydesktop">Challenge</span></span></a><div class="headright">${right}</div></div></header>`;
 }
-function footer(){return `<footer class="foot">A team-based career coaching practice game · 6 scenarios · Up to 10 teams · AI feedback available</footer>`;}
+function footer(){return `<footer class="foot">A team-based mental-health leadership practice game · 6 scenarios · Up to 10 teams · AI feedback available</footer>`;}
 function card(content, extra=''){return `<section class="card ${extra}">${content}</section>`;}
 function app(content){root.innerHTML = topbar() + `<main class="shell">${content}${footer()}</main>`;bindControls();renderLobbyQRCode();window.SceneAudio?.updateButtons();}
 function participantJoinUrl(){return `${location.origin}/?join=${encodeURIComponent(game.code)}`;}
@@ -65,7 +65,7 @@ function goto(url){history.replaceState(null,'',url);}
 function welcome(){
   window.SceneAudio?.stop('Ready to play');
   mode='welcome';game=null;credentials=null;
-  app(`<section class="hero"><div class="eyebrow">Grow great managers, together</div><h1>Better career conversations start with practice.</h1><p>A live team challenge where managers write their responses to realistic employee situations, vote for strong answers, and receive AI-assisted feedback on their coaching skills.</p></section>
+  app(`<section class="hero"><div class="eyebrow">Practice supportive leadership, together</div><h1>Supportive mental-health conversations start with practice.</h1><p>A live team challenge where people leaders practice responding to employee mental-health concerns, compare their approaches, and receive AI-assisted feedback on empathy, privacy, practical support, and safe escalation.</p><p class="small" style="margin-top:14px">Training simulation only. Do not enter real employees' medical details. For immediate danger, call local emergency services. In the U.S., call or text 988 for crisis support.</p></section>
     <div class="grid2">
     ${card(`<span class="pill">🎤 For the facilitator</span><h2 style="margin-top:20px">Host a live game</h2><p class="muted">Create a room, invite participants, control each round, reveal coaching guidance, and review or adjust AI scores.</p><div class="field"><label for="teamCount">Number of teams</label><select id="teamCount" class="select">${Array.from({length:9},(_,i)=>`<option value="${i+2}" ${(i+2)===5?'selected':''}>${i+2} teams · up to ${(i+2)*4} players</option>`).join('')}</select></div><button class="btn full" data-action="create">Create game room <span>→</span></button>`)}
     ${card(`<span class="pill green">👥 For team members</span><h2 style="margin-top:20px">Join your team</h2><p class="muted">Ask your facilitator for the six-character room code, then join from your own phone or laptop.</p><div class="field"><label for="joinCode">Game room code</label><input id="joinCode" class="input" placeholder="e.g. ABC234" autocomplete="off" maxlength="6" style="text-transform:uppercase;letter-spacing:.12em;font-weight:800"></div><button class="btn secondary full" data-action="find-room">Join a game <span>→</span></button>`)}
@@ -194,13 +194,13 @@ function lobby(){
 function inRound(){
  if(mode==='host'){
  const intro=hostOverview()+hostMetrics();
- if(game.phase==='finished')return `${intro}${card(`<div class="center"><div style="font-size:45px">🏆</div><h2>Career Conversation Challenge complete!</h2><p class="muted">Thank everyone for practicing candid, empathetic, action-oriented career conversations.</p><button class="btn secondary" data-action="new-game">Create another game</button></div>`)}${scoreboard()}`;
+ if(game.phase==='finished')return `${intro}${card(`<div class="center"><div style="font-size:45px">🏆</div><h2>People Leader Mental Health Challenge complete!</h2><p class="muted">Thank everyone for practicing empathetic, privacy-aware, safety-conscious responses to mental-health concerns.</p><button class="btn secondary" data-action="new-game">Create another game</button></div>`)}${scoreboard()}`;
  if(game.phase==='write')return `${intro}<div class="twoCol" style="margin-top:19px">${scenarioCard()}${writingHost()}</div>`;
  if(game.phase==='vote')return `${intro}<div class="twoCol" style="margin-top:19px">${scenarioCard()}${card(`<h3>Participants are voting</h3><p class="muted small">Each person votes for another team. Votes are hidden until the reveal.</p><div class="metric"><div class="caption">Ballots received</div><div class="number">${game.vote_count}</div></div><p class="note">Open the reveal when you are ready. All submitted responses are displayed below.</p>`)}</div><h3 style="margin-top:24px">Submitted responses</h3>${responseCards()}`;
  if(game.phase==='reveal')return `${intro}${aiConnectionPanel()}${scenarioRecap()}<div class="twoCol" style="margin-top:19px">${rubric()}${grading()}</div><h3 style="margin-top:24px">Team responses and votes</h3>${responseCards()}<div style="margin-top:20px">${scoreboard()}</div>`;
  }
  const head=participantOverview();
- if(game.phase==='finished')return `${head}${card(`<div class="center"><div style="font-size:48px">🏆</div><h2>Game complete. Great work!</h2><p class="muted">Take your favorite coaching question into your next one-on-one conversation.</p></div>`)}${scoreboard()}`;
+ if(game.phase==='finished')return `${head}${card(`<div class="center"><div style="font-size:48px">🏆</div><h2>Game complete. Great work!</h2><p class="muted">Carry empathy, privacy, and appropriate support into your next one-on-one conversation.</p></div>`)}${scoreboard()}`;
  if(game.phase==='write')return `${head}<div class="twoCol">${scenarioCard()}${writeArea()}</div>`;
  if(game.phase==='vote')return `${head}<div class="twoCol">${scenarioCard()}${card(`<h3>Vote for the strongest response</h3><p class="muted">Read the submitted responses below. Choose the answer that best acknowledges the employee, explores their goals, and identifies practical next steps.</p><div class="banner"><strong>${game.my_vote?'✓ Vote received':'Voting is open'}</strong>${game.my_vote?'You can change your vote until the reveal.':'You cannot vote for your own team.'}</div>`)}</div><h3 style="margin-top:23px">Responses to consider</h3>${responseCards()}`;
  if(game.phase==='reveal')return `${head}${scenarioRecap()}<div class="twoCol">${rubric()}${card(`<h3>What did you learn?</h3><p>Which question helped the employee feel heard? What made the next step concrete?</p><p class="muted small">Discuss with your team: what would you borrow from another response in a real one-on-one?</p><div class="banner"><strong>Team learning moment</strong> A good career conversation combines curiosity, clarity, and shared ownership.</div>`)}</div><h3 style="margin-top:23px">All team responses</h3>${responseCards()}<div style="margin-top:20px">${scoreboard()}</div>`;

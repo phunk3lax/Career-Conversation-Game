@@ -20,14 +20,14 @@ from pathlib import Path
 EMPLOYEE_VOICES = ('onyx', 'echo', 'ash', 'nova', 'fable', 'verse')
 MODERATOR_VOICES = ('echo', 'onyx', 'echo', 'onyx', 'shimmer', 'onyx')
 EMPLOYEE_DIRECTIONS = (
-    'Hopeful but slightly frustrated about career advancement.',
-    'Tired, candid and disheartened, not theatrical.',
-    'An accomplished employee who sounds interested and capable but sincerely concerned about the added time commitment and maintaining work-life balance. Calm, candid, thoughtful; avoid sounding fearful or theatrical.',
-    'Frustrated about vague feedback, asking for clarity.',
-    'A little hesitant and worried about disappointing a manager.',
-    'Uncertain about the future, thoughtful and sincere.',
+    'Worn out and vulnerable, speaking candidly about feeling overwhelmed by workload. Understated, not theatrical.',
+    'Anxious about work situations, embarrassed but trying to explain symptoms. Natural and sincere.',
+    'Low energy, discouraged, and hesitant to ask for help. Speak gently and with care, never exaggerated.',
+    'Nervous about stigma and confidentiality while making a sincere private disclosure. Respectful, measured, concerned.',
+    'Cautious but hopeful about returning to work. Wants the conversation to feel safe and practical.',
+    'Frightened and vulnerable while asking for urgent help. Avoid drama, theatricality, or sensational delivery.',
 )
-CACHE_DIR = Path(os.environ.get('SCENE_AUDIO_CACHE_DIR', str(Path(tempfile.gettempdir()) / 'career-game-voices-v3')))
+CACHE_DIR = Path(os.environ.get('SCENE_AUDIO_CACHE_DIR', str(Path(tempfile.gettempdir()) / 'career-game-voices-mental-health-v1')))
 LOCKS = [threading.Lock() for _ in EMPLOYEE_VOICES]
 MAX_WAV_BYTES = 6_000_000
 
