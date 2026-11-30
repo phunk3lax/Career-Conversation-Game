@@ -1,10 +1,10 @@
-# Blueprint for a publicly accessible, persistent, single-instance workshop game.
-# A paid Render instance/disk and a separately billed OpenAI API key may be required.
+# Separate mental-health edition; deploy from mental-health-edition branch.
+# OpenAI key must be configured separately for AI scoring and studio audio.
 services:
   - type: web
-    name: career-conversation-challenge
+    name: people-leader-mental-health-challenge
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: echo "No dependencies to install"
     startCommand: python app.py
     healthCheckPath: /api/health
@@ -15,9 +15,3 @@ services:
         value: gpt-4.1-mini
       - key: OPENAI_API_KEY
         sync: false
-      - key: GAME_DATA_FILE
-        value: /var/data/game_data.json
-    disk:
-      name: workshop-data
-      mountPath: /var/data
-      sizeGB: 1

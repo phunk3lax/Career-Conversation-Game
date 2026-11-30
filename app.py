@@ -405,9 +405,10 @@ def test_ai_scoring_connection():
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         return {"status": "unconfigured", "model": model,
                 "message": "OPENAI_API_KEY is missing in this Render service. Confirm your linked group contains it, then save and deploy."}
-    sample = {"T1": {"text": ("I appreciate your contributions and your interest in growth. "
-                                  "Which next role motivates you? Let's discuss the skills required "
-                                  "and plan a stretch assignment with monthly coaching check-ins.")}}
+    sample = {"T1": {"text": ("Thank you for telling me how overwhelmed you've been feeling. "
+                                  "I want to understand what workload is contributing to this. "
+                                  "Let's prioritize tasks, set boundaries, discuss optional support resources, "
+                                  "and check in next week to see what is helping.")}}
     try:
         result = score_with_ai(SCENARIOS[0], sample)
         if "T1" not in result:
